@@ -1,17 +1,33 @@
-# 👨‍🍳 Gestor de Recetas CLI
+# 👨‍🍳 Gestor de Recetas (Python CLI)
 
-Una aplicación interactiva de consola (CLI) desarrollada en Python para administrar un recetario local. Permite al usuario navegar, leer, crear y eliminar tanto categorías como recetas directamente en el sistema de archivos.
+Este es un proyecto de consola interactivo desarrollado para consolidar los fundamentos de programación y la manipulación del sistema de archivos mediante Python. El script permite navegar, crear, leer y eliminar categorías y archivos de texto (`.txt`) simulando una base de datos local.
 
-## 🚀 Características Principales (CRUD)
+## 🧰 Inventario de Habilidades Técnicas Aplicadas
 
-* **Lectura Inteligente:** Escaneo dinámico de directorios para mostrar categorías y leer el contenido de los archivos `.txt`.
-* **Creación Segura:** Generación de nuevas carpetas y recetas con validación para evitar duplicados.
-* **Borrado Protegido:** Lógica de validación que impide eliminar categorías si aún contienen recetas dentro (prevención de `WinError 145`).
-* **Interfaz de Consola:** Menú interactivo con limpieza de pantalla automática para una experiencia de usuario fluida.
+En este código fuente se demuestra el dominio práctico de los siguientes conceptos core de Python:
 
-## 🛠️ Tecnologías y Librerías Utilizadas
+### 1. Manipulación del Sistema Operativo y Rutas
+* **`pathlib` (`Path`, `PureWindowsPath`)**: Construcción de rutas relativas y absolutas, escaneo de directorios (`.glob()`), extracción de nombres sin extensión (`.stem`) y validación de existencia (`.exists()`).
+* **`os`**: Ejecución de comandos del sistema para UX (`os.system('cls')`), cambio de directorios (`os.chdir()`) y operaciones destructivas controladas (`os.remove()`, `os.mkdir()`, `os.rmdir()`).
 
-* **Python 3**
-* `pathlib`: Para el manejo multiplataforma y seguro de rutas relativas y absolutas.
-* `os`: Para la ejecución de comandos del sistema y manipulación de directorios.
-* Uso avanzado de control de flujo (`match` / `case`, bucles `while`).
+### 2. Control de Flujo Avanzado
+* **Estructuras de menú (Match/Case)**: Enrutamiento de las opciones del usuario hacia las funciones correspondientes.
+* **Bucles `while`**: Mantenimiento del programa en ejecución hasta que el usuario decide salir (banderas booleanas) y validación de inputs (ej. evitar que el usuario avance si elige una categoría inexistente).
+* **Condicionales (`if/elif/else`)**: Lógica de validación estricta (ej. comprobación de directorios vacíos antes de permitir el borrado de una categoría).
+
+### 3. Operaciones de Entrada/Salida (I/O)
+* **Gestión de Archivos**: Uso de las funciones nativas `open()`, `.read()`, `.write()` y `.close()` para interactuar de forma persistente con los archivos `.txt` en el disco duro.
+* **Interacción con el Usuario**: Captura de datos dinámicos mediante `input()` y formateo de respuestas usando `f-strings` para una presentación limpia de los datos.
+
+### 4. Arquitectura del Código
+* **Modularidad**: División de la lógica en **13 funciones independientes** (ej. `contar_recetas()`, `elegir_categoria()`, `opcion1()...`) respetando la legibilidad del código y evitando la repetición masiva.
+
+---
+
+## ⚙️ Cómo ejecutarlo
+
+1. Clona el repositorio en tu máquina local.
+2. Asegúrate de tener Python instalado.
+3. Ejecuta el archivo principal desde tu terminal:
+   ```bash
+   python main.py
